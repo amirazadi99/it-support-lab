@@ -10,6 +10,19 @@ Personal Windows service desk lab for a fictional IT, Finance, HR and Sales offi
 - [Replica conflict](tickets/INC-013.md) — Matching lengths and timestamps hid a one-byte difference. A second SHA-256 comparison confirmed recovery.
 - [Export routing](tickets/INC-015.md) — A healthy socket and a passing readiness check masked a stale application route. The corrected request returned the expected record.
 
+## Recreate the department exercise
+
+On Windows with x64 PowerShell 7.3+ and local NTFS, open PowerShell in the extracted repository. Run setup once, inspect the baseline, then preview and run cleanup.
+
+```powershell
+./scripts/setup/Setup-Lab.ps1
+./scripts/diagnostics/Inspect-Replay.ps1
+./scripts/cleanup/Cleanup-Lab.ps1 -WhatIf
+./scripts/cleanup/Cleanup-Lab.ps1
+```
+
+[Verified replay](evidence/replay.txt) uses real folders and inherited NTFS permissions for the caller. Finance has zero members and HR has one in a **membership model**. No administrator rights are needed. See the [lab guide](LAB-GUIDE.md) for the optional local-account version and its test limits. The replay is independent of the original workstation.
+
 ## Run locally
 
 Tested on native Windows with NTFS and x64 PowerShell 7.7.2. From the repository root in PowerShell, run the three self-contained exercises and compare their output with [desktop](evidence/desktop.txt), [network](evidence/network.txt) and [DNS](evidence/dns.txt).

@@ -15,6 +15,31 @@ Use a normal x64 PowerShell 7 session on Windows. The exercises use built-in Win
 
 Run the commands in the [README](README.md) separately. Each portable exercise script throws on a failed check. Check $LASTEXITCODE immediately after each command. A zero exit and matching trace lines are the normal result. Times vary. Search evidence files by ticket ID. Snapshots contain selected output from successful runs, including an additional printer lookup from a repeat run.
 
+## Recreate INC-001 on another PC
+
+Run the [setup](scripts/setup/Setup-Lab.ps1), [replay inspection](scripts/diagnostics/Inspect-Replay.ps1) and [cleanup](scripts/cleanup/Cleanup-Lab.ps1) sequence in the README using the same Windows identity. Keep [Lab.ps1](scripts/Lab.ps1) alongside the script directories. Use a standard session for the default mode. No download or execution policy change is required by these scripts.
+
+The default location is %LOCALAPPDATA%\ITSupportLab-Replay-v1. Setup creates Finance, HR, Sales and IT, two synthetic documents and a local ownership marker. The marker contains model membership counts via lists. NTFS grants apply to the caller. Inspection checks inherited Modify on the report. It does not evaluate effective access. For the controlled denied-write exercise, run Endpoint.ps1 separately on a compatible machine.
+
+### Optional real local identities — Not Tested end to end
+
+Only on an approved, non-domain-controller test workstation with the LocalAccounts module, review the scripts and use an elevated x64 PowerShell session. Use the same switch throughout. Do not run this mode on a managed PC without approval.
+
+```powershell
+./scripts/setup/Setup-Lab.ps1 -LocalAccounts
+./scripts/diagnostics/Inspect-Replay.ps1 -LocalAccounts
+./scripts/cleanup/Cleanup-Lab.ps1 -LocalAccounts -WhatIf
+./scripts/cleanup/Cleanup-Lab.ps1 -LocalAccounts
+```
+
+This mode uses the Program Files known folder and the same replay folder name. It creates four randomly prefixed department groups and two disabled local users with generated passwords. Staff02 joins HR. Finance remains empty. Each department gets a group Modify entry. No interactive sign-in, restricted departmental isolation or production policy is assumed. The non-admin guard was tested. Creation and removal of local principals were not exercised on the authoring PC.
+
+### Recovery
+
+Setup refuses an existing path. Cleanup checks the ownership marker, allowed paths and synthetic text. It refuses unexpected files, changed text and reparse points. Native mode also checks principal descriptions and saved SIDs. Keep owner.json private and intact. Preview with -WhatIf first. Never store personal data here. If interrupted, retry cleanup in the same mode. If ownership cannot be verified or creation stopped before a SID was recorded, review the specific generated resources with an administrator. Do not delete unrelated accounts or the original department tree.
+
+Inspect.ps1 below is for the original host only. Use Inspect-Replay.ps1 for either replay mode. Printer, device and network observations elsewhere in this guide depend on the machine.
+
 ## Existing host
 
 The original workstation already had C:\ITSupportLab with Applications, Logs, Temp and Departments. Departments contains Finance, HR, Sales and IT. The inspection expects Finance\report.txt and the local groups LAB_Finance and LAB_HR. LAB_Sales and LAB_Employee02 also existed. LAB_Employee01 is the Finance test identity. No IT group is assumed.
