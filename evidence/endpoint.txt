@@ -1,0 +1,4 @@
+INC-001 | same caller read=OK writeWin32=5 after removing test deny write+readback=OK
+INC-010 | relative wrong cwd=21 relative correct cwd=0 script-relative wrong cwd=0
+INC-007 | retired valid=False PDF valid=True forms=10 A4 measurement context usable=True
+INC-011 | sc display name exit=1060 key exit=0 state=Running start=Automatic dependencies running=2/2

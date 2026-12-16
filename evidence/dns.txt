@@ -1,0 +1,4 @@
+INC-002 | UDP id=1 A status.test RCODE=0 answers=1 result=127.0.0.41
+INC-002 | UDP id=2 A payroll.test RCODE=3 answers=0 result=NXDOMAIN
+INC-002 | UDP id=3 A payroll.test RCODE=0 answers=1 result=127.0.0.42
+INC-002 | UDP id=4 A status.test RCODE=0 answers=1 result=127.0.0.41

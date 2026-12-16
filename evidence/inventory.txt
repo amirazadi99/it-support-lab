@@ -1,0 +1,4 @@
+INC-003 | preferred=1 lease current=True default routes=1 next hop matches configured gateway=True
+INC-003 | Windows selected /0 | snapshot without default local address match=/32 remote match=none | restored remote=/0
+INC-008 | present=True code=28 hardware IDs available=True driver rows=1 INF populated=0 version populated=0
+INC-008 | inventory control with both fields=True
