@@ -1,0 +1,14 @@
+﻿*.tmp
+*.bak
+*.evtx
+.env
+private/
+raw-evidence/
+
+*.pfx
+*.key
+*.etl
+*.dmp
+*.pcap*
+*.log
+*.env.*

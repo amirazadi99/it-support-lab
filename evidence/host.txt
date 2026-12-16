@@ -1,0 +1,13 @@
+INC-001 | Finance protected=True authenticatedUsersWriteEntries=0
+INC-001 | HR protected=True authenticatedUsersWriteEntries=0
+INC-001 | Sales protected=False authenticatedUsersWriteEntries=1
+INC-001 | IT protected=False authenticatedUsersWriteEntries=1
+INC-001 | report group=Allow rights=Modify, Synchronize inherited=True
+INC-001 | Finance direct members=0 HR control members=1
+INC-003 | connected DHCP interfaces=1 preferred DHCP addresses=1 client=Running
+INC-004 | enabled firewall profiles=3
+INC-007 | spooler=Running queues=4 jobs=0
+INC-008 | present=143 errors=1
+INC-008 | problem=28 category=CM_PROB_FAILED_INSTALL
+INC-010 | enabled=True priorLogonRecorded=True secondaryLogon=Running
+INC-010 | Search-ProfileNotify ID 5 matches in latest 100 or fewer=1
