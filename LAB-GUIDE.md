@@ -8,9 +8,12 @@ Use a normal x64 PowerShell 7 session on Windows. The exercises use built-in Win
 |---|---|---|
 | [Desktop](scripts/diagnostics/Desktop.ps1) | Unique temporary directory, small synthetic files, child pwsh processes under the caller | Eight incident lines and directory removal |
 | [Network](scripts/diagnostics/Network.ps1) | Documentation subnets for arithmetic, one ephemeral IPv4 loopback port for traffic | Four incident lines and a closed listener |
+| [Dns](scripts/diagnostics/Dns.ps1) | Two loopback UDP sockets and a fixed in-memory zone | Four responses including one NXDOMAIN |
+| [Endpoint](scripts/diagnostics/Endpoint.ps1) | NTFS TEMP, Windows printing and SCM | Four checks, no spooler changes |
+| [Inventory](scripts/diagnostics/Inventory.ps1) | Live DHCP, routing and driver metadata | Conditional observations by host |
 | [Inspect](scripts/diagnostics/Inspect.ps1) | Read-only local inventory, specific to this workstation | Filtered observations, no automatic repair |
 
-Run the commands in the [README](README.md) separately. Each portable script throws on a failed check. Check $LASTEXITCODE immediately after each command. A zero exit and both cleanup indicators set to True are the normal result. Times vary. Search evidence files by ticket ID. Snapshots contain selected output from successful runs, including an additional printer lookup from a repeat run.
+Run the commands in the [README](README.md) separately. Each portable exercise script throws on a failed check. Check $LASTEXITCODE immediately after each command. A zero exit and matching trace lines are the normal result. Times vary. Search evidence files by ticket ID. Snapshots contain selected output from successful runs, including an additional printer lookup from a repeat run.
 
 ## Existing host
 
@@ -32,11 +35,24 @@ For INC-010, the prior RunAs error text was unavailable. The path probe changes 
 
 P2 indicates a blocked workflow or integrity risk. P3 covers isolated issues with a workaround or uncertain impact. Priorities reflect fictional scope. In a real queue, confirm urgency, affected users and available alternatives.
 
-- INC-002 checks hostname syntax and local resolution. No external lookup is needed.
-- INC-003 tests only a conventional /24 prefix comparison. The host lease is independent context.
+- INC-002 first checks hostname syntax. Dns.ps1 then uses a fixed-format A query and reply over UDP. The initial nslookup attempt produced no observed test question on the selected port. The final script controls both peers, so it cannot validate the Windows DNS Client.
+- INC-003 supplements the fixed /24 example with a live route lookup and an offline longest-prefix comparison. Only the copy loses its default route.
 - INC-004, 014 and 015 share a tiny line-based TCP responder. It replies once per connection. The original implementation called Start after a manual bind and returned an invalid argument. Using Listen on the bound socket fixed that step. A subsequent peer comparison failed with the default client. Explicit IPv4 clients passed the endpoint check.
 - INC-005 measures repeated logical work. INC-006 records a controlled parser exit. INC-009 checks a software budget. INC-011 holds a private handle. These avoid resource exhaustion, forced crashes and service interruption.
-- INC-007 checks alias resolution only. INC-008 stops at diagnosis. INC-012 and 013 use synthetic local records.
+- INC-007 tests driver layout without printing. INC-008 cross-checks device properties with driver inventory. INC-012 and 013 use synthetic local records.
+
+## Additional workstation checks
+
+Run these separately after reading the prerequisites. Both are independent of the department folders.
+
+```powershell
+pwsh -NoProfile -File ./scripts/diagnostics/Endpoint.ps1
+pwsh -NoProfile -File ./scripts/diagnostics/Inventory.ps1
+```
+
+Endpoint requires a local NTFS temporary directory, Microsoft Print to PDF with A4 support, a running Spooler with a distinct display name and running dependencies. It sets a temporary WriteData denial on one newly generated file for the caller, removes it and verifies a write. No existing ACL changes. INC-010 uses exit 21 for a missing input. INC-011 expects sc.exe to reject the display name with 1060. The independent file lock exercise in Desktop.ps1 remains a comparison.
+
+Inventory requires Windows networking, CIM and PnP cmdlets. The route replay needs an active DHCP lease and a default route selected for the documentation address. It uses no remote connection. Device details appear only for present error devices. A missing line is inconclusive. The inventory control checks metadata availability only. Keep hardware IDs private.
 
 ## Cleanup and publication
 
