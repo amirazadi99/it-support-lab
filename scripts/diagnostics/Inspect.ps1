@@ -37,3 +37,7 @@ $user = Get-LocalUser LAB_Employee01
 Record 10 "enabled=$($user.Enabled) priorLogonRecorded=$($null -ne $user.LastLogon) secondaryLogon=$((Get-Service seclogon).Status)"
 $events = @(Get-WinEvent -FilterHashtable @{LogName='Application';ProviderName='Microsoft-Windows-Search-ProfileNotify';Id=5} -MaxEvents 100 -ErrorAction SilentlyContinue | Where-Object Message -match 'LAB_Employee01')
 Record 10 "Search-ProfileNotify ID 5 matches in latest 100 or fewer=$($events.Count)"
+# Queue selection only. Never submit or cancel jobs.
+$stale = @($queues | Where-Object Name -eq 'ITSupportLab-Retired')
+$pdf = @($queues | Where-Object Name -eq 'Microsoft Print to PDF')
+Record 7 "retired alias matches=$($stale.Count) PDF control matches=$($pdf.Count) status=$($pdf.PrinterStatus)"

@@ -1,0 +1,9 @@
+INC-002 | URL as host=Unknown corrected=localhost IPv4 loopback resolved
+INC-005 | before=@{Reads=32; Unique=1; Milliseconds=317} after=@{Reads=1; Unique=1; Milliseconds=9}
+INC-006 | exit=12 log=startup: System.ArgumentException,Microsoft.PowerShell.Commands.ConvertFromJsonCommand retry=READY exit=0
+INC-009 | volume above 1 MiB=True budget bytes=261761 reclaimed=786432 available=1048193 wrote=524288
+INC-010 | same identity relative lookup=MISSING explicit correct directory=FOUND
+INC-011 | exclusive handle Win32=32 retry length=1048576
+INC-012 | default Team missing corrected=Sales cents=1250.00
+INC-013 | equal size=True equal mtime=True hash mismatch=True restored match=True
+Temporary directory removed=True

@@ -1,0 +1,5 @@
+INC-003 | fixture /24 gateway on link=False corrected=True
+INC-004 | IPv4 loopback before=ConnectionRefused same port after=200 READY
+INC-014 | first read bytes=3 through EOF=10 payload=200 CSV:42
+INC-015 | health=200 READY v1=404 ROUTE v2=200 CSV:42
+Listener stopped=True

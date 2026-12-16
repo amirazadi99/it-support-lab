@@ -1,4 +1,4 @@
-﻿*.tmp
+*.tmp
 *.bak
 *.evtx
 .env

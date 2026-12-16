@@ -11,3 +11,4 @@ INC-008 | present=143 errors=1
 INC-008 | problem=28 category=CM_PROB_FAILED_INSTALL
 INC-010 | enabled=True priorLogonRecorded=True secondaryLogon=Running
 INC-010 | Search-ProfileNotify ID 5 matches in latest 100 or fewer=1
+INC-007 | retired alias matches=0 PDF control matches=1 status=Normal
